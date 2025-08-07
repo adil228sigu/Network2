@@ -3,16 +3,45 @@ import SnapKit
 import Kingfisher
 class ProductDetailViewController: UIViewController {
 
-    let product: Products
-
-    private let imageView = UIImageView()
-    private let titleLabel = UILabel()
-    private let descriptionLabel = UILabel()
-    private let priceLabel = UILabel()
-
+    var product: Products
+    
     init(product: Products) {
         self.product = product
         super.init(nibName: nil, bundle: nil)
+    }
+
+
+    lazy var imageView: UIImageView = {
+        let img = UIImageView()
+        img.contentMode = .scaleAspectFill
+        img.clipsToBounds = true
+        img.layer.cornerRadius = 8
+        return img
+    }()
+    lazy var titleLabel: UILabel = {
+        let ttl = UILabel()
+        ttl.font = .boldSystemFont(ofSize: 20)
+        ttl.numberOfLines = 0
+        return ttl
+    }()
+    lazy var descriptionLabel: UILabel = {
+        let lbl = UILabel()
+        lbl.textColor = .darkGray
+        lbl.numberOfLines = 0
+        return lbl
+    }()
+    lazy var priceLabel: UILabel = {
+        let priceLabel = UILabel()
+        priceLabel.font = .systemFont(ofSize: 18)
+        return priceLabel
+    }()
+
+    func setUp(product: Products) {
+        self.product = product
+        titleLabel.text = product.title
+        descriptionLabel.text = product.description
+        priceLabel.text = "Цена: $\(product.price)"
+        
     }
 
     required init?(coder: NSCoder) {
@@ -27,21 +56,6 @@ class ProductDetailViewController: UIViewController {
     }
 
     private func setupUI() {
-        imageView.contentMode = .scaleAspectFill
-        imageView.clipsToBounds = true
-        imageView.layer.cornerRadius = 8
-
-        titleLabel.text = product.title
-        titleLabel.font = .boldSystemFont(ofSize: 20)
-        titleLabel.numberOfLines = 0
-
-        descriptionLabel.text = product.description
-        descriptionLabel.textColor = .darkGray
-        descriptionLabel.numberOfLines = 0
-
-        priceLabel.text = "Цена: $\(product.price)"
-        priceLabel.font = .systemFont(ofSize: 18)
-
         view.addSubview(imageView)
         view.addSubview(titleLabel)
         view.addSubview(descriptionLabel)
